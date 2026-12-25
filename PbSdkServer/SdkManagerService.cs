@@ -75,6 +75,12 @@ public class SdkManagerService
                     _receivers.Add(receiver);
 
                     var serverInfo = slot.PublicServersInfo.FirstOrDefault(s => s.StockLongName == stockLongName);
+                    Console.WriteLine($"Доступно серверов в PublicServersInfo: {slot.PublicServersInfo.Count}");
+                    foreach (var s in slot.PublicServersInfo)
+                    {
+                        Console.WriteLine($"  Short='{s.StockShortName}' | Long='{s.StockLongName}' | Endpoint='{s.EndpointStr}'");
+                    }
+
                     if (serverInfo != null)
                     {
                         slot.PublicServerInfo = serverInfo;
